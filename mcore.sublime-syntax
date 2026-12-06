@@ -163,7 +163,12 @@ contexts:
   top-lang-syn-entry-pushed:
     - match: '\b(syn)\b'
       scope: keyword.other.syn.mcore
-      set: [top-lang-syn-body-pushed, eqoperator-pushed, identifier-typedef-pushed]
+      set: [top-lang-syn-preamble-pushed, identifier-typedef-pushed]
+
+  top-lang-syn-preamble-pushed:
+    - match: '(=|\+=)'
+      scope: keyword.operator.assignment.mcore
+      set: [top-lang-syn-body-pushed]
 
   top-lang-syn-body-pushed:
     - match: '(\|)'
@@ -177,7 +182,7 @@ contexts:
       set: [top-lang-sem-preamble-pushed, identifier-funcdef-pushed]
 
   top-lang-sem-preamble-pushed:
-    - match: '(=)'
+    - match: '(=|\+=)'
       scope: keyword.operator.assignment.mcore
       set: [top-lang-sem-body-pushed]
     - match: '(:)'
@@ -187,7 +192,7 @@ contexts:
     - include: top-lang-sem-typeless-identifiers-pushed
 
   top-lang-sem-typed-identifiers-pushed:
-    - match: '(=)'
+    - match: '(=|\+=)'
       scope: keyword.operator.assignment.mcore
       set: [top-lang-sem-body-pushed]
     - match: '\('
@@ -195,7 +200,7 @@ contexts:
       set: [top-lang-sem-typed-identifiers-pushed, typeexpr-pushed-breakrparen, colon-pushed, identifier-pushed]
 
   top-lang-sem-typeless-identifiers-pushed:
-    - match: '(=)'
+    - match: '(=|\+=)'
       scope: keyword.operator.assignment.mcore
       set: [top-lang-sem-body-pushed]
     - match: '\b(?:({{builtin_ident}})|({{reserved_ident}})|(_)|({{ident}})|({{conident}}))\b'
@@ -3690,6 +3695,9 @@ contexts:
   ###                  ###
   ### Note: The include at the end of each typeexpr case is to account for type application (e.g. Option a)
   typeexpr-pushed-breakrparen:
+    - match: '\b(use)\b'
+      scope: keyword.other.use.mcore
+      set: [typeexpr-pushed-breakrparen, directive-in-pushed, identifier-pushed]
     - match: '\b(all)\b'
       scope: keyword.other.all.mcore
       set: [typeexpr-pushed-breakrparen, dot-pushed, identifier-pushed]
@@ -3741,6 +3749,9 @@ contexts:
       pop: true
     - include: typeexpr-pushed-breakrparen
   typeexpr-pushed-breakeq:
+    - match: '\b(use)\b'
+      scope: keyword.other.use.mcore
+      set: [typeexpr-pushed-breakeq, directive-in-pushed, identifier-pushed]
     - match: '\b(all)\b'
       scope: keyword.other.all.mcore
       set: [typeexpr-pushed-breakeq, dot-pushed, identifier-pushed]
@@ -3790,6 +3801,9 @@ contexts:
       pop: true
     - include: typeexpr-pushed-breakeq
   typeexpr-pushed-breakin:
+    - match: '\b(use)\b'
+      scope: keyword.other.use.mcore
+      set: [typeexpr-pushed-breakin, directive-in-pushed, identifier-pushed]
     - match: '\b(all)\b'
       scope: keyword.other.all.mcore
       set: [typeexpr-pushed-breakin, dot-pushed, identifier-pushed]
@@ -3839,6 +3853,9 @@ contexts:
       pop: true
     - include: typeexpr-pushed-breakin
   typeexpr-pushed-breakdot:
+    - match: '\b(use)\b'
+      scope: keyword.other.use.mcore
+      set: [typeexpr-pushed-breakdot, directive-in-pushed, identifier-pushed]
     - match: '\b(all)\b'
       scope: keyword.other.all.mcore
       set: [typeexpr-pushed-breakdot, dot-pushed, identifier-pushed]
@@ -3888,6 +3905,9 @@ contexts:
       pop: true
     - include: typeexpr-pushed-breakdot
   typeexpr-pushed-breakrsquare:
+    - match: '\b(use)\b'
+      scope: keyword.other.use.mcore
+      set: [typeexpr-pushed-breakrsquare, directive-in-pushed, identifier-pushed]
     - match: '\b(all)\b'
       scope: keyword.other.all.mcore
       set: [typeexpr-pushed-breakrsquare, dot-pushed, identifier-pushed]
@@ -3939,6 +3959,9 @@ contexts:
       pop: true
     - include: typeexpr-pushed-breakrsquare
   typeexpr-pushed-breaktuple:
+    - match: '\b(use)\b'
+      scope: keyword.other.use.mcore
+      set: [typeexpr-pushed-breaktuple, directive-in-pushed, identifier-pushed]
     - match: '\b(all)\b'
       scope: keyword.other.all.mcore
       set: [typeexpr-pushed-breaktuple, dot-pushed, identifier-pushed]
@@ -3993,6 +4016,9 @@ contexts:
       pop: true
     - include: typeexpr-pushed-breaktuple
   typeexpr-pushed-breakrecord:
+    - match: '\b(use)\b'
+      scope: keyword.other.use.mcore
+      set: [typeexpr-pushed-breakrecord, directive-in-pushed, identifier-pushed]
     - match: '\b(all)\b'
       scope: keyword.other.all.mcore
       set: [typeexpr-pushed-breakrecord, dot-pushed, identifier-pushed]
@@ -4047,6 +4073,9 @@ contexts:
       pop: true
     - include: typeexpr-pushed-breakrecord
   typeexpr-pushed-breaksynbody:
+    - match: '\b(use)\b'
+      scope: keyword.other.use.mcore
+      set: [typeexpr-pushed-breaksynbody, directive-in-pushed, identifier-pushed]
     - match: '\b(all)\b'
       scope: keyword.other.all.mcore
       set: [typeexpr-pushed-breaksynbody, dot-pushed, identifier-pushed]
@@ -4094,6 +4123,9 @@ contexts:
     - include: top-lang-syn-body-pushed
     - include: typeexpr-pushed-breaksynbody
   typeexpr-pushed-breaktoplevel:
+    - match: '\b(use)\b'
+      scope: keyword.other.use.mcore
+      set: [typeexpr-pushed-breaktoplevel, directive-in-pushed, identifier-pushed]
     - match: '\b(all)\b'
       scope: keyword.other.all.mcore
       set: [typeexpr-pushed-breaktoplevel, dot-pushed, identifier-pushed]
@@ -4141,6 +4173,9 @@ contexts:
     - include: top-level-pushed
     - include: typeexpr-pushed-breaktoplevel
   typeexpr-pushed-breaklang-end-or-more:
+    - match: '\b(use)\b'
+      scope: keyword.other.use.mcore
+      set: [typeexpr-pushed-breaklang-end-or-more, directive-in-pushed, identifier-pushed]
     - match: '\b(all)\b'
       scope: keyword.other.all.mcore
       set: [typeexpr-pushed-breaklang-end-or-more, dot-pushed, identifier-pushed]

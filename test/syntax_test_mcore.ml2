@@ -1,0 +1,114 @@
+-- SYNTAX TEST "Packages/miking-sublime-text/mcore.sublime-syntax"
+
+lang A
+-- <- keyword.directive.lang.mcore
+--   ^ entity.name.class.mcore
+
+    syn T1 =
+--  ^^^ keyword.other.syn.mcore
+--      ^^ entity.name.type.mcore
+--         ^ keyword.operator.assignment.mcore
+
+    syn T2 =
+--  ^^^ keyword.other.syn.mcore
+    | T2Con1 ()
+--  ^ keyword.operator.case.mcore
+--    ^^^^^^ entity.name.type.mcore
+--           ^^ constant.language.mcore
+
+    sem f : all a. a -> a
+--  ^^^ keyword.other.sem.mcore
+--      ^ entity.name.function.mcore
+--        ^ symbol.colon.mcore
+--          ^^^ keyword.other.all.mcore
+--              ^ other.ident.mcore
+--               ^ symbol.dot.mcore
+--                 ^ other.ident.mcore
+--                   ^^ keyword.operator.right-arrow.mcore
+--                      ^ other.ident.mcore
+
+    sem h x = | y -> y
+--  ^^^
+--      ^ entity.name.function.mcore
+--        ^ other.ident.mcore
+--          ^ keyword.operator.assignment.mcore
+--            ^ keyword.operator.case.mcore
+--              ^ other.ident.mcore
+--                ^^ keyword.operator.right-arrow.mcore
+--                   ^ other.ident.mcore
+
+    sem g (x : T2) = | y -> y
+--  ^^^ keyword.other.sem.mcore
+--      ^ entity.name.function.mcore
+--        ^ symbol.lparen.mcore
+--         ^ other.ident.mcore
+--           ^ symbol.colon.mcore
+--             ^^ other.ident.mcore support.type.conident.mcore
+--               ^ symbol.rparen.mcore
+--                 ^ keyword.operator.assignment.mcore
+--                   ^ keyword.operator.case.mcore
+--                     ^ other.ident.mcore
+--                       ^^ keyword.operator.right-arrow.mcore
+--                          ^ other.ident.mcore
+end
+-- <- keyword.control.end.mcore
+
+lang B = A
+-- <- keyword.directive.lang.mcore
+--   ^ entity.name.class.mcore
+--     ^ keyword.operator.assignment.mcore
+--       ^ support.type.conident.mcore
+
+    syn T1 += | T1Con1 ()
+--  ^^^ keyword.other.syn.mcore
+--      ^^ entity.name.type.mcore
+--         ^^ keyword.operator.assignment.mcore
+--            ^ keyword.operator.case.mcore
+--              ^^^^^^ entity.name.type.mcore
+--                     ^^ constant.language.mcore
+
+    sem f += | x -> x
+--  ^^^ keyword.other.sem.mcore
+--      ^ entity.name.function.mcore
+--        ^^ keyword.operator.assignment.mcore
+--           ^ keyword.operator.case.mcore
+--             ^ other.ident.mcore
+--               ^^ keyword.operator.right-arrow.mcore
+--                  ^ other.ident.mcore
+
+    sem h x += | y -> x
+--  ^^^ keyword.other.sem.mcore
+--      ^ entity.name.function.mcore
+--        ^ other.ident.mcore
+--          ^^ keyword.operator.assignment.mcore
+--             ^ keyword.operator.case.mcore
+--                 ^^ keyword.operator.right-arrow.mcore
+--                    ^ other.ident.mcore
+
+    sem g (x : T2) += | y -> y
+--  ^^^ keyword.other.sem.mcore
+--      ^ entity.name.function.mcore
+--        ^ symbol.lparen.mcore
+--         ^ other.ident.mcore
+--           ^ symbol.colon.mcore
+--             ^^ other.ident.mcore support.type.conident.mcore
+--               ^ symbol.rparen.mcore
+--                 ^^ keyword.operator.assignment.mcore
+--                    ^ keyword.operator.case.mcore
+--                      ^ other.ident.mcore
+--                        ^^ keyword.operator.right-arrow.mcore
+--                           ^ other.ident.mcore
+end
+-- <- keyword.control.end.mcore
+
+let t : use B in T1 = T1Con1 ()
+-- <- keyword.directive.let.mcore
+--  ^ entity.name.function.mcore
+--    ^ symbol.colon.mcore
+--      ^^^ keyword.other.use.mcore
+--          ^ support.type.conident.mcore
+--            ^^ keyword.other.in.mcore
+--               ^^ other.ident.mcore support.type.conident.mcore
+--                  ^ keyword.operator.assignment.mcore
+--                    ^^^^^^ support.type.conident.mcore
+--                           ^^ constant.language.mcore

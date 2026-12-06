@@ -1,5 +1,8 @@
 %YAML 1.2
 #%%ARGS=(BreakCheckName,Entrypoint)
+- match: '\b(use)\b'
+  scope: keyword.other.use.mcore
+  set: [%%%USEARG=Entrypoint, directive-in-pushed, identifier-pushed]
 #%%IMPORT=m.ident.type("%%%USEARG=BreakCheckName","%%%USEARG=Entrypoint")
 - match: '[(]\s*[)]'
   scope: constant.language.mcore

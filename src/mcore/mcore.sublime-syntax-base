@@ -163,7 +163,12 @@ contexts:
   top-lang-syn-entry-pushed:
     - match: '\b(syn)\b'
       scope: keyword.other.syn.mcore
-      set: [top-lang-syn-body-pushed, eqoperator-pushed, identifier-typedef-pushed]
+      set: [top-lang-syn-preamble-pushed, identifier-typedef-pushed]
+
+  top-lang-syn-preamble-pushed:
+    - match: '(=|\+=)'
+      scope: keyword.operator.assignment.mcore
+      set: [top-lang-syn-body-pushed]
 
   top-lang-syn-body-pushed:
     - match: '(\|)'
@@ -177,7 +182,7 @@ contexts:
       set: [top-lang-sem-preamble-pushed, identifier-funcdef-pushed]
 
   top-lang-sem-preamble-pushed:
-    - match: '(=)'
+    - match: '(=|\+=)'
       scope: keyword.operator.assignment.mcore
       set: [top-lang-sem-body-pushed]
     - match: '(:)'
@@ -187,7 +192,7 @@ contexts:
     - include: top-lang-sem-typeless-identifiers-pushed
 
   top-lang-sem-typed-identifiers-pushed:
-    - match: '(=)'
+    - match: '(=|\+=)'
       scope: keyword.operator.assignment.mcore
       set: [top-lang-sem-body-pushed]
     - match: '\('
@@ -195,7 +200,7 @@ contexts:
       set: [top-lang-sem-typed-identifiers-pushed, typeexpr-pushed-breakrparen, colon-pushed, identifier-pushed]
 
   top-lang-sem-typeless-identifiers-pushed:
-    - match: '(=)'
+    - match: '(=|\+=)'
       scope: keyword.operator.assignment.mcore
       set: [top-lang-sem-body-pushed]
     #%%IMPORT=m.ident("top-lang-sem-typeless-identifiers-pushed")
